@@ -8,7 +8,8 @@ mem_pct=$(awk '
   END { printf "%.1f", (total - avail) * 100 / total }
 ' /proc/meminfo)
 
-# Root disk usage % using POSIX df output
+# Root disk & inode usage % using POSIX df output
 disk_pct=$(df -P / | awk 'NR==2 {print $5}' | tr -d '%')
+inode_pct=$(df -Pi / | awk 'NR==2 {print $5}' | tr -d '%')
 
-echo "RAM=${mem_pct}% | DISK(/)=${disk_pct}%"
+echo "RAM=${mem_pct}% | DISK(/)=${disk_pct}% | INODE(/)=${inode_pct}%"
