@@ -16,5 +16,8 @@ jobs:
       - name: Run ShellCheck
         run: shellcheck scripts/*.sh
 
-      - name: Run health check smoke test
+      - name: Smoke test sys_health_monitor.sh
         run: ./scripts/sys_health_monitor.sh
+
+      - name: Smoke test log_analyzer.sh
+        run: ./scripts/log_analyzer.sh samples/sample_access.log
